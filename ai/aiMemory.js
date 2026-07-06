@@ -1,43 +1,79 @@
 // 🧠 AI Memory System
+
 const fs = require('fs');
 const path = require('path');
 const { app } = require('electron');
 
+// Memory file location
 const memoryPath = path.join(path.dirname(__dirname), 'memory.json');
 
-exports.loadMemory = () => {
+/**
+ * Load all memories from storage
+ * @returns {Array} Array of memory objects
+ */
+function loadMemory() {
     try {
         if (!fs.existsSync(memoryPath)) return [];
         return JSON.parse(fs.readFileSync(memoryPath, 'utf8'));
-    } catch (e) {
-        console.error("Memory Load Error:", e);
+    } catch (error) {
+        console.error("[AI Memory] Load Error:", error);
         return [];
     }
-};
+}
 
-exports.saveMemory = (data) => {
-    fs.writeFileSync(memoryPath, JSON.stringify(data, null, 2));
-};
+/**
+ * Save memories to storage
+ * @param {Array} data - Array of memory objects
+ */
+function saveMemory(data) {
+    try {
+        fs.writeFileSync(memoryPath, JSON.stringify(data, null, 2));
+    } catch (error) {
+        console.error("[AI Memory] Save Error:", error);
+    }
+}
 
-exports.addMemory = (text) => {
-    const mem = exports.loadMemory();
-    mem.push({
+/**
+ * Add a new memory entry
+ * @param {string} text - Memory content
+ * @returns {string} Confirmation message
+ */
+function addMemory(text) {
+    const memories = loadMemory();
+    memories.push({
         id: Date.now().toString(),
         content: text,
         timestamp: Date.now()
     });
-    exports.saveMemory(mem);
+    saveMemory(memories);
     return "Memory stored.";
-};
+}
 
-exports.removeMemory = (id) => {
-    let mem = exports.loadMemory();
-    mem = mem.filter(m => m.id !== id);
-    exports.saveMemory(mem);
+/**
+ * Remove a memory by ID
+ * @param {string} id - Memory ID to remove
+ * @returns {string} Confirmation message
+ */
+function removeMemory(id) {
+    let memories = loadMemory();
+    memories = memories.filter(m => m.id !== id);
+    saveMemory(memories);
     return "Memory deleted.";
-};
+}
 
-exports.clearMemory = () => {
-    exports.saveMemory([]);
+/**
+ * Clear all memories
+ * @returns {string} Confirmation message
+ */
+function clearMemory() {
+    saveMemory([]);
     return "All memories cleared.";
+}
+
+module.exports = {
+    loadMemory,
+    saveMemory,
+    addMemory,
+    removeMemory,
+    clearMemory
 };

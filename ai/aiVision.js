@@ -1,18 +1,34 @@
 // 👁️ AI Vision System
+
 const { BrowserWindow } = require('electron');
 
-exports.captureScreen = async () => {
-    const wins = BrowserWindow.getAllWindows();
-    if (wins.length === 0) return null;
+/**
+ * Initialize AI Vision module
+ */
+function initialize() {
+    console.log('[AI Vision] Initialized');
+}
 
-    const win = wins[0];
+/**
+ * Capture the current screen content
+ * @returns {Promise<string|null>} Base64 encoded image data or null
+ */
+async function captureScreen() {
+    const windows = BrowserWindow.getAllWindows();
+    if (windows.length === 0) return null;
 
-    // Capture the visible page
+    const mainWindow = windows[0];
+
     try {
-        const image = await win.capturePage();
+        const image = await mainWindow.capturePage();
         return image.toDataURL();
-    } catch (e) {
-        console.error("Vision Error:", e);
+    } catch (error) {
+        console.error("[AI Vision] Capture Error:", error);
         return null;
     }
+}
+
+module.exports = {
+    initialize,
+    captureScreen
 };

@@ -1,24 +1,88 @@
+```
 # Dependencies
 node_modules/
 
-# Build Output
-dist/
-dist_v2/
-
-# Logs
+# Logs and temp files
 *.log
-npm-debug.log
-yarn-error.log
-pnpm-debug.log
-stdout.txt
-stderr.txt
-build_log.txt
+*.tmp
 
-# Runtime/Temp
-memory.json
-backup/
-.ai/
+# Environment
+.env
+.env.local
+*.env.*
 
-# System
+# Editors
+.vscode/
+.idea/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.venv/
+.ENV
+
+# Build outputs
+dist/
+build/
+*.out
+
+# OS generated files
 .DS_Store
 Thumbs.db
+
+# Coverage reports
+coverage/
+htmlcov/
+.coverage
+
+# Testing
+.mypy_cache/
+.pytest_cache/
+
+# Gradle
+.gradle/
+build/
+
+# Java
+*.class
+*.jar
+*.war
+*.ear
+
+# C/C++
+*.o
+*.obj
+*.a
+*.so
+*.dll
+*.exe
+
+# Compressed files
+*.zip
+*.gz
+*.tar
+*.tgz
+*.bz2
+*.xz
+*.7z
+*.rar
+*.zst
+*.lz4
+*.lzh
+*.cab
+*.arj
+*.rpm
+*.deb
+*.Z
+*.lz
+*.lzo
+*.tar.gz
+*.tar.bz2
+*.tar.xz
+*.tar.zst
+```
