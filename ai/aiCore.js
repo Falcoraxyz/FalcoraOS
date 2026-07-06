@@ -1,7 +1,9 @@
 // 🧠 AI Core System
 // Handles interaction with LLM (Mocked for now)
+
 const aiMemory = require('./aiMemory');
 
+// Profile configurations
 const PROFILES = {
     "Work": "You are a productivity expert. Be concise and professional.",
     "Study": "You are a tutor. Explain concepts clearly and patiently.",
@@ -12,7 +14,20 @@ const PROFILES = {
     "Personal": "You are a friendly assistant. Be casual."
 };
 
-exports.handleMessage = async (text, profile = "Personal") => {
+/**
+ * Initialize AI Core module
+ */
+function initialize() {
+    console.log('[AI Core] Initialized');
+}
+
+/**
+ * Handle user message and return AI response
+ * @param {string} text - User input text
+ * @param {string} profile - AI profile to use
+ * @returns {Promise<{text: string, actions: Array}>} Response object
+ */
+async function handleMessage(text, profile = "Personal") {
     // Simulate thinking delay
     await new Promise(resolve => setTimeout(resolve, 800));
 
@@ -69,4 +84,10 @@ exports.handleMessage = async (text, profile = "Personal") => {
         text: `Falcora AI received: "${text}". I am currently in Build Mode. Real AI integration will follow.`,
         actions: []
     };
+}
+
+module.exports = {
+    initialize,
+    handleMessage,
+    PROFILES
 };

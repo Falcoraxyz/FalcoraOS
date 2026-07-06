@@ -4,7 +4,7 @@
 /**
  * Capture current positions and sizes of all elements
  * @param {NodeList|Array} elements - Elements to capture
- * @returns {Map} Map of element -> DOMRect
+ * @returns {Map} Map of element index -> DOMRect
  */
 function captureRects(elements) {
     const rects = new Map();
@@ -87,6 +87,7 @@ function flipAnimateBatch(elements, options = {}) {
  * @param {HTMLElement} element 
  * @param {string} direction - 'in' or 'out'
  * @param {Object} options
+ * @returns {Promise}
  */
 function fadeAnimate(element, direction = 'in', options = {}) {
     return new Promise((resolve) => {
@@ -125,6 +126,7 @@ function fadeAnimate(element, direction = 'in', options = {}) {
  * @param {HTMLElement} element
  * @param {string} newFlex - New flex value
  * @param {Object} options
+ * @returns {Promise}
  */
 function resizeAnimate(element, newFlex, options = {}) {
     return new Promise((resolve) => {
@@ -144,8 +146,9 @@ function resizeAnimate(element, newFlex, options = {}) {
 
 /**
  * Throttle function for performance
- * @param {Function} func
- * @param {number} limit
+ * @param {Function} func - Function to throttle
+ * @param {number} limit - Time limit in milliseconds
+ * @returns {Function} Throttled function
  */
 function throttle(func, limit) {
     let inThrottle;
@@ -159,8 +162,9 @@ function throttle(func, limit) {
 }
 
 /**
- * RAF throttle untuk smooth animations
- * @param {Function} callback
+ * Request Animation Frame throttle for smooth animations
+ * @param {Function} callback - Callback to throttle
+ * @returns {Function} RAF-throttled function
  */
 function rafThrottle(callback) {
     let ticking = false;
@@ -175,8 +179,7 @@ function rafThrottle(callback) {
     };
 }
 
-// Export untuk module atau global
-typeof module !== 'undefined' && module.exports ? module.exports = {
+module.exports = {
     captureRects,
     flipAnimate,
     flipAnimateBatch,
@@ -184,12 +187,4 @@ typeof module !== 'undefined' && module.exports ? module.exports = {
     resizeAnimate,
     throttle,
     rafThrottle
-} : Object.assign(window, {
-    captureRects,
-    flipAnimate,
-    flipAnimateBatch,
-    fadeAnimate,
-    resizeAnimate,
-    throttle,
-    rafThrottle
-});
+};
