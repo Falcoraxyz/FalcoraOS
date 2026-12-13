@@ -1,0 +1,10 @@
+[package]
+name = "fos-animations"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "Pure-Rust animation math for FOS UI (FLIP layout transitions, easing curves) — WASM-ready, no DOM dependency"
+
+[dependencies]
+serde.workspace = true

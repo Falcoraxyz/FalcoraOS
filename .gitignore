@@ -1,1 +1,4 @@
 target/
+Cargo.lock
+dist_v2/
+node_modules/

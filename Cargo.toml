@@ -3,6 +3,7 @@ resolver = "2"
 members = [
     "crates/fos-browser",
     "crates/fos-mcp",
+    "crates/fos-animations",
 ]
 
 [workspace.package]
