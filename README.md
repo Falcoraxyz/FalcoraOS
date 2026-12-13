@@ -2,16 +2,18 @@
   <img src="assets/logo.png" alt="FOS — Monochrome Falcon Swoosh Emblem" width="180">
 </p>
 
-# FOS — Rust + Playwright + native MCP
+# FOS — Fully-Rust Workspace · Playwright · Native MCP
 
-FOS browser, migrated to **full Rust**. The built-in AI layer has been
-**removed**; instead the browser is exposed as a **native MCP (Model Context
-Protocol) server** driven by **Playwright**, so *any* AI client can use it.
+FOS is now a **100% Rust Cargo workspace** — no Electron, no Node.js runtime,
+no JavaScript source files remain. The built-in AI layer was removed; the
+browser is exposed as a **native MCP (Model Context Protocol) server** driven
+by **Playwright**, so *any* AI client can use it.
 
 ```
 crates/
-├── fos-browser/   # Playwright wrapper: open/navigate/snapshot/click/fill/scroll/screenshot
-└── fos-mcp/       # Native MCP server over stdio (JSON-RPC 2.0) — binary: fos-mcp
+├── fos-browser/     # Playwright wrapper: open/navigate/snapshot/click/fill/scroll/screenshot
+├── fos-mcp/         # Native MCP server over stdio (JSON-RPC 2.0) — binary: fos-mcp
+└── fos-animations/  # Pure-Rust FLIP/easing math (replaces utils/animations.js), WASM-ready
 ```
 
 ## Architecture

@@ -20,15 +20,21 @@ We have protected the `main` branch to ensure stability. Here is how you can con
 
 ## 🧪 Testing
 
-Please ensure your changes do not break existing functionality. Run the app locally to verify:
+FOS is a pure Rust Cargo workspace. Ensure your changes do not break anything:
 ```bash
-npm start
+cargo fmt --check
+cargo clippy --workspace --all-targets -- -D warnings
+cargo test --workspace
 ```
 
 ## 🎨 Code Style
 
--   Keep code clean and commented where necessary.
--   Follow the existing project structure.
--   Run formatters if available.
+-   Keep code clean and documented (`///` rustdoc on public items).
+-   Follow the existing crate layout under `crates/`; add new capabilities as
+    workspace members rather than top-level files.
+-   No JavaScript/Node sources in the repo — everything builds through Cargo.
+    (The only external runtime dependency is the Playwright driver, installed
+    separately per the README.)
+-   Run `cargo fmt` before committing.
 
 We look forward to your contributions! 🚀
