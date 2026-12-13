@@ -5,8 +5,6 @@ const { contextBridge, ipcRenderer } = require('electron');
 contextBridge.exposeInMainWorld('electronAPI', {
     ping: () => 'pong',
     getVersions: () => process.versions,
-    sendMessage: (text, profile) => ipcRenderer.invoke('ai-message', text, profile),
-    captureScreen: () => ipcRenderer.invoke('ai-vision'),
     quitApp: () => ipcRenderer.send('app-quit'),
     onNavBack: (callback) => ipcRenderer.on('nav-back', callback),
     onNavForward: (callback) => ipcRenderer.on('nav-forward', callback),

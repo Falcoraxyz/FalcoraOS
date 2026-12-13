@@ -1,12 +1,12 @@
-//! # falcora-browser
+//! # fos-browser
 //!
 //! Thin, typed wrapper around **Playwright** (via `playwright-rs`) exposing
-//! browser-automation primitives to the rest of FalcoraOS.
+//! browser-automation primitives to the rest of FOS.
 //!
 //! Design principles:
 //! - **No AI logic lives here.** This crate only drives a browser. Any model
 //!   or agent (Claude, GPT, Gemini, local LLM, …) talks to it through the
-//!   native MCP server in the sibling `falcora-mcp` crate.
+//!   native MCP server in the sibling `fos-mcp` crate.
 //! - Every operation returns serializable data ([`PageSnapshot`],
 //!   [`ActionReport`]) so language models can consume page state without
 //!   needing screenshots/vision.
@@ -71,7 +71,7 @@ impl TargetSelector {
                     format!("text={value}")
                 }
             }
-            TargetSelector::Index(i) => format!("[data-falcora-id=\"{i}\"]"),
+            TargetSelector::Index(i) => format!("[data-fos-id=\"{i}\"]"),
         }
     }
 }
@@ -168,9 +168,9 @@ impl BrowserSession {
         let elements_json = page
             .evaluate(
                 r#"() => Array.from(document.querySelectorAll(
-                        '[data-falcora-id]'
+                        '[data-fos-id]'
                    )).map(el => ({
-                        id: Number(el.dataset.falcoraId),
+                        id: Number(el.dataset.fosId),
                         role: el.tagName.toLowerCase(),
                         name: (el.innerText || el.getAttribute('aria-label') || el.placeholder || '').trim().slice(0, 120),
                         selector: el.tagName.toLowerCase() + (el.id ? '#' + el.id : ''),
@@ -273,13 +273,13 @@ impl BrowserSession {
         inner.page.clone().ok_or(BrowserError::NoPage)
     }
 
-    /// Stamp every interactive element with `data-falcora-id` matching the
+    /// Stamp every interactive element with `data-fos-id` matching the
     /// order used by [`Self::snapshot`], enabling `TargetSelector::Index`.
     async fn annotate_elements(page: &Page) -> Result<(), BrowserError> {
         page.evaluate(
             r#"() => {
                 const sel = 'a,button,input,textarea,select,[role=button],[onclick],[contenteditable=true]';
-                document.querySelectorAll(sel).forEach((el, i) => el.dataset.falcoraId = i);
+                document.querySelectorAll(sel).forEach((el, i) => el.dataset.fosId = i);
             }"#,
             None,
         )

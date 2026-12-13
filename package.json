@@ -1,7 +1,7 @@
 {
-  "name": "falcoraos",
+  "name": "fos",
   "version": "1.0.0",
-  "description": "FalcoraOS Browser - Modern browser with AI integration and split-screen functionality",
+  "description": "FOS Browser - Modern browser with AI integration and split-screen functionality",
   "main": "main.js",
   "scripts": {
     "start": "electron .",
@@ -18,12 +18,12 @@
     "ai",
     "split-screen"
   ],
-  "author": "FalcoraOS Team",
+  "author": "FOS Team",
   "license": "MIT",
   "type": "commonjs",
   "build": {
-    "appId": "com.falcoraos.browser",
-    "productName": "FalcoraOS Browser",
+    "appId": "com.fos.browser",
+    "productName": "FOS Browser",
     "directories": {
       "output": "dist_v2"
     },
@@ -34,7 +34,6 @@
       "renderer.js",
       "preload.js",
       "utils/**/*",
-      "ai/**/*",
       "package.json"
     ],
     "win": {
@@ -61,7 +60,7 @@
       "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
-      "shortcutName": "FalcoraOS Browser"
+      "shortcutName": "FOS Browser"
     },
     "mac": {
       "target": [

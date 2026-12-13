@@ -1,10 +1,6 @@
 const { app, BrowserWindow, Menu, ipcMain } = require('electron');
 const path = require('path');
 
-// Import AI modules
-const aiCore = require('./ai/aiCore');
-const aiVision = require('./ai/aiVision');
-
 // 1. Performance flags
 app.commandLine.appendSwitch('disable-http-cache');
 app.commandLine.appendSwitch('disable-extensions');
@@ -16,6 +12,7 @@ let mainWindow = null;
 function createWindow() {
     // 2. Browser Window Configuration (User Request: show: false + ready-to-show)
     mainWindow = new BrowserWindow({
+        icon: path.join(__dirname, 'assets', 'icon.png'),
         show: false,
         frame: false,
         fullscreen: true,
@@ -49,13 +46,8 @@ app.whenReady().then(() => {
     createWindow();
 
     // Register IPC Handlers
-    ipcMain.handle('ai-message', async (event, text, profile) => {
-        return await aiCore.handleMessage(text, profile);
-    });
-
-    ipcMain.handle('ai-vision', async () => {
-        return await aiVision.captureScreen();
-    });
+    // NOTE: internal AI handlers removed — browser automation is exposed
+    // externally via the native MCP server (`crates/fos-mcp`, binary: fos-mcp).
 
     ipcMain.on('app-quit', () => {
         app.quit();
@@ -122,9 +114,6 @@ app.whenReady().then(() => {
     const menu = Menu.buildFromTemplate(menuTemplate);
     Menu.setApplicationMenu(menu);
 
-    // Initialize AI modules
-    aiCore.initialize?.();
-    aiVision.initialize?.();
 });
 
 app.on('window-all-closed', () => {

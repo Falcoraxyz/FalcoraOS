@@ -1,4 +1,4 @@
-//! Error types for the falcora-browser crate.
+//! Error types for the fos-browser crate.
 
 use thiserror::Error;
 

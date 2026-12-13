@@ -1,6 +1,6 @@
-# Contributing to FalcoraOS
+# Contributing to FOS
 
-Thank you for your interest in contributing to FalcoraOS! We welcome contributions from everyone.
+Thank you for your interest in contributing to FOS! We welcome contributions from everyone.
 
 ## 🛡️ Branch Protection & Workflow
 

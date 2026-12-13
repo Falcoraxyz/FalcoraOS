@@ -1,13 +1,17 @@
-# FalcoraOS — Rust + Playwright + native MCP
+<p align="center">
+  <img src="assets/logo.png" alt="FOS — Monochrome Falcon Swoosh Emblem" width="180">
+</p>
 
-FalcoraOS browser, migrated to **full Rust**. The built-in AI layer has been
+# FOS — Rust + Playwright + native MCP
+
+FOS browser, migrated to **full Rust**. The built-in AI layer has been
 **removed**; instead the browser is exposed as a **native MCP (Model Context
 Protocol) server** driven by **Playwright**, so *any* AI client can use it.
 
 ```
 crates/
-├── falcora-browser/   # Playwright wrapper: open/navigate/snapshot/click/fill/scroll/screenshot
-└── falcora-mcp/       # Native MCP server over stdio (JSON-RPC 2.0) — binary: falcora-mcp
+├── fos-browser/   # Playwright wrapper: open/navigate/snapshot/click/fill/scroll/screenshot
+└── fos-mcp/       # Native MCP server over stdio (JSON-RPC 2.0) — binary: fos-mcp
 ```
 
 ## Architecture
@@ -16,9 +20,9 @@ crates/
 Claude Desktop / Cursor / Zed / OpenAI / custom agent
         │  MCP over stdio (tools + resources)
         ▼
-falcora-mcp  (rmcp, Rust)
+fos-mcp  (rmcp, Rust)
         ▼
-falcora-browser  (playwright-rs)
+fos-browser  (playwright-rs)
         ▼
 Chromium via Playwright driver
 ```
@@ -41,7 +45,7 @@ cargo build --release
 
 # 4. Smoke-test the MCP server manually
 echo '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"test","version":"1"}}}' \
-  | ./target/release/falcora-mcp
+  | ./target/release/fos-mcp
 ```
 
 ## Connect any AI client
@@ -50,8 +54,8 @@ echo '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":
 ```json
 {
   "mcpServers": {
-    "falcora-browser": {
-      "command": "/path/to/falcora-mcp",
+    "fos-browser": {
+      "command": "/path/to/fos-mcp",
       "args": []
     }
   }
@@ -62,8 +66,8 @@ echo '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":
 ```json
 {
   "context_servers": {
-    "falcora-browser": {
-      "command": "falcora-mcp",
+    "fos-browser": {
+      "command": "fos-mcp",
       "args": []
     }
   }

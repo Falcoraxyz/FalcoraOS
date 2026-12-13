@@ -1,10 +1,10 @@
 [package]
-name = "falcora-browser"
+name = "fos-browser"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
 authors.workspace = true
-description = "Playwright-backed browser engine for FalcoraOS — pure automation primitives, no AI logic"
+description = "Playwright-backed browser engine for FOS — pure automation primitives, no AI logic"
 
 [dependencies]
 tokio.workspace = true

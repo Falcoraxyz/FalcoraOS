@@ -1,4 +1,4 @@
-// 🍎 FalcoraOS - Apple-Quality Split Screen System
+// 🍎 FOS - Apple-Quality Split Screen System
 // Features: FLIP animations, Smooth resize, Snap-to-grid, Hardware acceleration
 
 const { animate, spring, tween, easing } = window.popmotion || popmotion;
@@ -462,14 +462,14 @@ class WebviewCache {
                 const errorScript = `
                     (function() {
                         const errorDiv = document.createElement('div');
-                        errorDiv.id = 'falcora-error-page';
+                        errorDiv.id = 'fos-error-page';
                         errorDiv.innerHTML = '<div style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #0B0B12; display: flex; flex-direction: column; justify-content: center; align-items: center; font-family: sans-serif; z-index: 999999; padding: 20px; box-sizing: border-box;">' +
                             '<div style="width: 60px; height: 60px; border: 3px solid rgba(168, 85, 247, 0.2); border-top-color: #A855F7; border-radius: 50%; animation: spin 1s linear infinite; margin-bottom: 20px;"></div>' +
                             '<h2 style="color: #fff; font-size: 24px; margin: 0 0 10px 0; font-weight: 500;">Failed to Load</h2>' +
                             '<p style="color: rgba(255,255,255,0.7); font-size: 14px; margin: 0 0 30px 0; text-align: center; max-width: 400px; line-height: 1.5;">' + ${JSON.stringify(errorMessage)} + '</p>' +
                             '<div style="display: flex; gap: 10px;">' +
-                                '<button id="falcora-retry-btn" style="padding: 10px 24px; background: rgba(168, 85, 247, 0.2); border: 1px solid rgba(168, 85, 247, 0.4); color: #A855F7; border-radius: 8px; cursor: pointer; font-size: 14px;">Retry</button>' +
-                                '<button id="falcora-back-btn" style="padding: 10px 24px; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); color: rgba(255,255,255,0.8); border-radius: 8px; cursor: pointer; font-size: 14px;">Go Back</button>' +
+                                '<button id="fos-retry-btn" style="padding: 10px 24px; background: rgba(168, 85, 247, 0.2); border: 1px solid rgba(168, 85, 247, 0.4); color: #A855F7; border-radius: 8px; cursor: pointer; font-size: 14px;">Retry</button>' +
+                                '<button id="fos-back-btn" style="padding: 10px 24px; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); color: rgba(255,255,255,0.8); border-radius: 8px; cursor: pointer; font-size: 14px;">Go Back</button>' +
                             '</div>' +
                         '</div>' +
                         '<style>@keyframes spin { to { transform: rotate(360deg); } }</style>';
@@ -477,11 +477,11 @@ class WebviewCache {
                         document.body.innerHTML = '';
                         document.body.appendChild(errorDiv);
                         
-                        document.getElementById('falcora-retry-btn').onclick = function() {
+                        document.getElementById('fos-retry-btn').onclick = function() {
                             window.location.reload();
                         };
                         
-                        document.getElementById('falcora-back-btn').onclick = function() {
+                        document.getElementById('fos-back-btn').onclick = function() {
                             if (window.history.length > 1) {
                                 window.history.back();
                             } else {

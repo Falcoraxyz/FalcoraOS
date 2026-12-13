@@ -1,4 +1,4 @@
-//! `falcora-mcp` — native Model Context Protocol server for the FalcoraOS browser.
+//! `fos-mcp` — native Model Context Protocol server for the FOS browser.
 //!
 //! Speaks MCP over stdio (JSON-RPC 2.0), so **any** MCP-capable AI client can
 //! drive the browser: Claude Desktop, Cursor, Zed, Windsurf, OpenAI AgentKit,
@@ -18,10 +18,10 @@
 //! - `browser_close {}`                  shut down the session
 //!
 //! Resources:
-//! - `falcora://page/current`            live page snapshot
+//! - `fos://page/current`            live page snapshot
 
 use anyhow::Result;
-use falcora_browser::{BrowserSession, SessionOptions, TargetSelector};
+use fos_browser::{BrowserSession, SessionOptions, TargetSelector};
 use rmcp::model::*;
 use rmcp::{tool, ErrorData as McpError, ServerHandler, ServiceExt};
 use serde::{Deserialize, Serialize};
@@ -58,9 +58,9 @@ impl From<TargetArg> for TargetSelector {
     }
 }
 
-/// The FalcoraOS MCP server.
+/// The FOS MCP server.
 #[derive(Clone, Default)]
-pub struct FalcoraMcpServer;
+pub struct FosMcpServer;
 
 /// Helper: serialize any tool result as pretty JSON text content.
 fn json_content<T: Serialize>(v: &T) -> CallToolResult {
@@ -71,9 +71,9 @@ fn json_content<T: Serialize>(v: &T) -> CallToolResult {
 }
 
 #[tool(tool_box)]
-impl FalcoraMcpServer {
+impl FosMcpServer {
     /// Launch the browser (if needed) and open a URL in a new page.
-    #[tool(description = "Launch the FalcoraOS browser and open a URL. Returns url + element count.")]
+    #[tool(description = "Launch the FOS browser and open a URL. Returns url + element count.")]
     async fn browser_open(
         &self,
         #[tool(param)]
@@ -193,16 +193,16 @@ impl FalcoraMcpServer {
 }
 
 #[tool(tool_box)]
-impl ServerHandler for FalcoraMcpServer {
+impl ServerHandler for FosMcpServer {
     fn get_info(&self) -> ServerInfo {
         ServerInfo {
             protocol_version: ProtocolVersion::V_2025_06_18,
             server_info: Implementation {
-                name: "falcora-browser".into(),
+                name: "fos-browser".into(),
                 version: env!("CARGO_PKG_VERSION").into(),
             },
             instructions: Some(
-                "FalcoraOS browser control via Playwright. Workflow: browser_open → \
+                "FOS browser control via Playwright. Workflow: browser_open → \
                  browser_snapshot → act (click/fill/press_key/scroll) → browser_snapshot again \
                  to observe results. Prefer index targets from the latest snapshot."
                     .into(),
@@ -219,7 +219,7 @@ async fn main() -> Result<()> {
     tracing_subscriber::fmt().with_writer(std::io::stderr).init();
 
     // stdio transport: stdin/stdout carry the JSON-RPC stream.
-    let service = FalcoraMcpServer::default().serve((tokio::io::stdin(), tokio::io::stdout())).await?;
+    let service = FosMcpServer::default().serve((tokio::io::stdin(), tokio::io::stdout())).await?;
 
     service.waiting().await?;
     Ok(())
