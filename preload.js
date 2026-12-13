@@ -1,11 +1,10 @@
 const { contextBridge, ipcRenderer } = require('electron');
 
+// Expose protected methods that allow the renderer process to use
+// the ipcRenderer without exposing the entire object
 contextBridge.exposeInMainWorld('electronAPI', {
-    // We will add safe APIs here later
     ping: () => 'pong',
     getVersions: () => process.versions,
-    sendMessage: (text, profile) => ipcRenderer.invoke('ai-message', text, profile),
-    captureScreen: () => ipcRenderer.invoke('ai-vision'),
     quitApp: () => ipcRenderer.send('app-quit'),
     onNavBack: (callback) => ipcRenderer.on('nav-back', callback),
     onNavForward: (callback) => ipcRenderer.on('nav-forward', callback),

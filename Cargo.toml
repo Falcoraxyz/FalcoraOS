@@ -1,0 +1,31 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/fos-browser",
+    "crates/fos-mcp",
+]
+
+[workspace.package]
+version = "0.2.0"
+edition = "2021"
+license = "MIT"
+authors = ["FOS"]
+
+[workspace.dependencies]
+tokio = { version = "1", features = ["full"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+anyhow = "1"
+thiserror = "1"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+# MCP (Model Context Protocol) — native Rust SDK
+rmcp = { version = "0.1", features = ["server", "transport-io", "macros"] }
+
+# Playwright for Rust — browser automation over the Playwright protocol
+playwright-rs = "0.1"
+
+[profile.release]
+lto = true
+codegen-units = 1

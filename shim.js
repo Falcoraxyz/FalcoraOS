@@ -1,11 +1,11 @@
-// Fullscreen Shim for FalcoraOS
+// Fullscreen Shim for FOS
 // This script runs BEFORE any page content loads in the Webview.
 
-console.log('Falcora Shim: Loaded');
+console.log('FOS Shim: Loaded');
 
 // 1. Inject CSS for fake fullscreen
 const css = `
-.falcora-fixed-fullscreen {
+.fos-fixed-fullscreen {
     position: fixed !important;
     top: 0 !important;
     left: 0 !important;
@@ -30,7 +30,7 @@ function injectStyles() {
 
 // 2. Override Fullscreen API
 function overrideFullscreen() {
-    console.log('Falcora Shim: Overriding API');
+    console.log('FOS Shim: Overriding API');
 
     let currentFullscreenElement = null;
 
@@ -48,8 +48,8 @@ function overrideFullscreen() {
 
     // Mock requestFullscreen
     const requestFullscreenMock = function () {
-        console.log('Falcora Shim: Request Fullscreen Intercepted on', this);
-        this.classList.add('falcora-fixed-fullscreen');
+        console.log('FOS Shim: Request Fullscreen Intercepted on', this);
+        this.classList.add('fos-fixed-fullscreen');
         currentFullscreenElement = this;
 
         // Dispatch events to trick YouTube
@@ -74,15 +74,15 @@ function overrideFullscreen() {
             configurable: false
         });
     } catch (err) {
-        console.error('Falcora Shim: Failed to lock API', err);
+        console.error('FOS Shim: Failed to lock API', err);
         Element.prototype.requestFullscreen = requestFullscreenMock;
     }
 
     // Mock exitFullscreen
     document.exitFullscreen = function () {
-        console.log('Falcora Shim: Exit Fullscreen Intercepted');
+        console.log('FOS Shim: Exit Fullscreen Intercepted');
         if (currentFullscreenElement) {
-            currentFullscreenElement.classList.remove('falcora-fixed-fullscreen');
+            currentFullscreenElement.classList.remove('fos-fixed-fullscreen');
             currentFullscreenElement = null;
         }
 
@@ -119,5 +119,5 @@ try {
         observer.observe(document.documentElement, { childList: true });
     }
 } catch (e) {
-    console.error('Falcora Shim Error:', e);
+    console.error('FOS Shim Error:', e);
 }
