@@ -1,0 +1,22 @@
+[package]
+name = "falcora-mcp"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "Native Model Context Protocol (MCP) server exposing the FalcoraOS browser to any AI client (Claude Desktop, Cursor, Zed, OpenAI, …)"
+
+[[bin]]
+name = "falcora-mcp"
+path = "src/main.rs"
+
+[dependencies]
+falcora-browser = { path = "../falcora-browser" }
+tokio.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+anyhow.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+rmcp.workspace = true
+schemars = "0.8"
